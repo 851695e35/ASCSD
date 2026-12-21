@@ -1,0 +1,69 @@
+# Each method includes CA. Batch size is per GPU.
+defaults:
+  seed: 3407
+  size: 1024
+  steps: 1000
+  max_prompts: 100000
+  sampling_steps: 4
+  student_shift: 3.0
+  ca_interval: 0.96
+  w_ca: 4.0
+  w_dm: 0.0
+  ttur: 1
+  fake_lr: null
+  trajectory_K: 0
+  trajectory_guidance_scale: 4.0
+  path_weight: 0.0
+  consistency: false
+  ct_midpoint_margin: 20.0
+  ida: null
+  max_grad_norm: 1.0
+
+methods:
+  ca: {}
+  vel: {trajectory_K: 1, path_weight: 0.5}
+  traj: {trajectory_K: 4, path_weight: 0.5}
+  cons: {consistency: true, path_weight: 0.5}
+  dm: {w_dm: 1.0, ttur: 5}
+  dm_ida: {w_dm: 1.0, ttur: 5, ida: 0.97}
+  dm_vel: {w_dm: 1.0, trajectory_K: 1, path_weight: 0.5}
+
+backbones:
+  sd35m:
+    family: sd3
+    text_length: 256
+    batch: 32
+    student_lr: 5.0e-6
+    overrides:
+      cons: {path_weight: 0.1}
+      dm: {ttur: 1, fake_lr: 4.0e-5}
+      dm_ida: {ttur: 1, fake_lr: 4.0e-5}
+      dm_vel: {fake_lr: 4.0e-5}
+  sd35l:
+    family: sd3
+    text_length: 256
+    batch: 16
+    student_lr: 2.0e-6
+    overrides:
+      cons: {path_weight: 0.1}
+      dm: {student_lr: 1.0e-7, fake_lr: 5.0e-7}
+      dm_ida: {student_lr: 2.0e-7, fake_lr: 5.0e-7}
+      dm_vel: {fake_lr: 2.0e-5}
+  flux4b:
+    family: flux2_klein
+    text_length: 512
+    batch: 16
+    student_lr: 1.0e-6
+    overrides:
+      dm: {student_lr: 5.0e-7, fake_lr: 5.0e-7}
+      dm_ida: {fake_lr: 1.0e-6}
+      dm_vel: {fake_lr: 1.0e-5}
+  flux9b:
+    family: flux2_klein
+    text_length: 512
+    batch: 8
+    student_lr: 1.0e-6
+    overrides:
+      dm: {student_lr: 5.0e-7, fake_lr: 5.0e-7}
+      dm_ida: {fake_lr: 1.0e-6}
+      dm_vel: {fake_lr: 1.0e-5}

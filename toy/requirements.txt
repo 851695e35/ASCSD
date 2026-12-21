@@ -1,0 +1,4 @@
+# Toy training and sampling
+torch>=2.5
+numpy>=1.26
+PyYAML>=6

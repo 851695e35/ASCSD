@@ -1,0 +1,23 @@
+groups: [2, 4, 8, 16]
+radius: 2.5
+mode_std: 0.15
+seed: 0
+# Match student weight normalisation and random draws in the original ring sweep.
+replay_paper_stream: true
+teacher_steps: 8192
+teacher_batch: 4096
+teacher_lr: 0.01
+label_dropout: 0.1
+p_mean: -2.3
+p_std: 1.5
+ema_decay: 0.999
+lr_decay_start: 512
+batch: 1024
+student_lr: 0.001
+fake_lr: 0.001
+sigma_max: 5.0
+sigma_min: 0.002
+rho: 7
+ca: {steps: 1024}
+ca_ta: {steps: 8192, weight: 8.0, depths: [1, 2, 4]}
+ca_dm: {steps: 8192, ttur: 5}
