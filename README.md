@@ -2,6 +2,8 @@
 
 **Analyzing and Stabilizing Classifier Score Distillation for Text-to-Image Synthesis**
 
+https://arxiv.org/abs/2612.35009
+
 ![Condition granularity, drift from the teacher path and two ways to stabilise the student](assets/main_diagram.png)
 
 This is the PyTorch implementation of *Analyzing and Stabilizing Classifier Score Distillation for Text-to-Image Synthesis*.
