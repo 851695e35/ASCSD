@@ -39,7 +39,29 @@ python -m toy.sample outputs/toy/g4/ca_dm.pt
 python -m pip install -r t2i/requirements.txt
 ```
 
-Use a local Diffusers pipeline for `--model` and the **Base** weights for FLUX.2 Klein. For `--prompts`, supply one prompt per line or a JourneyDB JSONL file with `prompt` or `ori_prompt` fields. Model weights and prompt data are separate downloads.
+### Base model preparation
+
+Choose a backbone below. Then start the distillation from the chosen backbone.
+
+| Backbone | Hugging Face model | Local directory (`--model`) |
+| --- | --- | --- |
+| `sd35m` | [stabilityai/stable-diffusion-3.5-medium](https://huggingface.co/stabilityai/stable-diffusion-3.5-medium) | `weights/sd35m` |
+| `sd35l` | [stabilityai/stable-diffusion-3.5-large](https://huggingface.co/stabilityai/stable-diffusion-3.5-large) | `weights/sd35l` |
+| `flux4b` | [black-forest-labs/FLUX.2-klein-base-4B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B) | `weights/flux4b` |
+| `flux9b` | [black-forest-labs/FLUX.2-klein-base-9B](https://huggingface.co/black-forest-labs/FLUX.2-klein-base-9B) | `weights/flux9b` |
+
+Pass the directory containing `model_index.json` to `--model` for both training and sampling.
+
+### Data preparation
+
+Sign in to [JourneyDB on Hugging Face](https://huggingface.co/datasets/JourneyDB/JourneyDB) and accept the dataset terms. Download `data/train/train_anno.jsonl.tgz`, extract `train_anno.jsonl` and save it as `data/journeydb.jsonl` in this repository. Training uses only the prompts, so you can skip the image archives.
+
+For JSONL, `--prompts` reads one object per line with a `prompt` or `ori_prompt` field. It also accepts plain text with one prompt per line.
+
+```jsonl
+{"prompt": "A ceramic teapot on a sunlit windowsill"}
+{"ori_prompt": "A fishing boat moored beside a wooden pier at dawn"}
+```
 
 ### Choose a training method
 
